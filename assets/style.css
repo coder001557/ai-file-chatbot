@@ -1,0 +1,71 @@
+/* Background */
+.stApp{
+    background-color:#0E1117;
+    color:white;
+}
+
+/* Title */
+.title{
+    text-align:center;
+    color:#4F8BF9;
+    font-size:45px;
+    font-weight:bold;
+}
+
+/* Subtitle */
+.subtitle{
+    text-align:center;
+    color:#BBBBBB;
+    margin-bottom:30px;
+}
+
+/* Chat Bubble */
+.user-message{
+    background:#262730;
+    padding:15px;
+    border-radius:12px;
+    margin:10px 0;
+}
+
+.ai-message{
+    background:#1C1E26;
+    padding:15px;
+    border-radius:12px;
+    border-left:5px solid #4F8BF9;
+    margin:10px 0;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"]{
+    background:#161A23;
+}
+
+/* Button */
+.stButton>button{
+    width:100%;
+    border-radius:10px;
+    background:#4F8BF9;
+    color:white;
+    height:45px;
+    font-size:18px;
+    border:none;
+}
+
+.stButton>button:hover{
+    background:#2D6CDF;
+}
+
+/* Input */
+.stTextInput input{
+    border-radius:10px;
+}
+
+/* Footer */
+.footer{
+    text-align:center;
+    color:gray;
+    margin-top:50px;
+}
+.block-container{
+    max-width:1000px;
+}
