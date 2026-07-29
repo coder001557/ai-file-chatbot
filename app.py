@@ -73,6 +73,7 @@ from chatbot.doc_reader import read_doc
 from chatbot.csv_reader import read_csv
 from chatbot.llm import ask_gemini
 from chatbot.prompts import create_prompt
+from chatbot.chunker import split_text
 
 st.set_page_config(
     page_title="AI File Chatbot",
@@ -164,14 +165,24 @@ if uploaded_file:
 
         st.dataframe(df, use_container_width=True)
 
-    with st.expander("📖 Preview Document"):
+    # Create chunks
+chunks = split_text(text)
 
-        if file_type != "csv":
-            st.text_area(
-                "Document",
-                text,
-                height=250
-            )
+with st.expander("📖 Preview Document"):
+
+    if file_type != "csv":
+        st.text_area(
+            "Document",
+            text,
+            height=250
+        )
+st.success(f"✅ Total Chunks: {len(chunks)}")
+
+with st.expander("🧩 View Chunks"):
+    for i, chunk in enumerate(chunks):
+        st.markdown(f"### Chunk {i+1}")
+        st.write(chunk)
+        
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
