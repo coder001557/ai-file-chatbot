@@ -29,9 +29,6 @@ if "index" not in st.session_state:
 if "text" not in st.session_state:
     st.session_state.text = ""
 
-if "current_file" not in st.session_state:
-    st.session_state.current_file = None
-
 # ---------------- CSS ---------------- #
 
 with open("assets/style.css") as f:
@@ -93,36 +90,30 @@ with col2:
 
 if uploaded_file:
 
-    # Process only if a new file is uploaded
-    if st.session_state.current_file != uploaded_file.name:
+    file_type = uploaded_file.name.split(".")[-1].lower()
 
-        st.session_state.current_file = uploaded_file.name
-        st.session_state.messages = []
+    if file_type == "pdf":
+        text = read_pdf(uploaded_file)
 
-        file_type = uploaded_file.name.split(".")[-1].lower()
+    elif file_type == "docx":
+        text = read_doc(uploaded_file)
 
-        if file_type == "pdf":
-            text = read_pdf(uploaded_file)
+    elif file_type == "csv":
+        text, df = read_csv(uploaded_file)
 
-        elif file_type == "docx":
-            text = read_doc(uploaded_file)
+    else:
+        text = ""
 
-        elif file_type == "csv":
-            text, df = read_csv(uploaded_file)
+    st.session_state.text = text
 
-        else:
-            text = ""
+    chunks = split_text(text)
 
-        st.session_state.text = text
+    embeddings = get_embeddings(chunks)
 
-        chunks = split_text(text)
+    index = create_index(embeddings)
 
-        embeddings = get_embeddings(chunks)
-
-        index = create_index(embeddings)
-
-        st.session_state.chunks = chunks
-        st.session_state.index = index
+    st.session_state.chunks = chunks
+    st.session_state.index = index
 
 # ---------------- FILE INFO ---------------- #
 
@@ -151,6 +142,14 @@ if uploaded_file:
                 st.session_state.text,
                 height=250
             )
+    if st.session_state.chunks is not None:
+        st.success(f"✅ Total Chunks: {len(st.session_state.chunks)}")
+
+    with st.expander("🧩 View Chunks"):
+
+        for i, chunk in enumerate(st.session_state.chunks):
+            st.markdown(f"### Chunk {i+1}")
+            st.write(chunk)
 
     st.success(f"✅ Total Chunks: {len(st.session_state.chunks)}")
 
