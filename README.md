@@ -6,7 +6,6 @@ An AI-powered chatbot built with **Streamlit** and **Google Gemini**.
 
 - 📄 PDF Reader
 - 📝 DOCX Reader
-- 📊 CSV Reader
 - 🤖 Gemini AI Integration
 - 💬 Chat-style Interface
 - 🌙 Dark Theme UI
