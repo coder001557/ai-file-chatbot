@@ -1,35 +1,26 @@
-from chatbot.gemini_client import client
+from sentence_transformers import SentenceTransformer
+
+# Load embedding model once
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+
 def get_embedding(text):
     """
-    Generate embedding vector for the given text.
+    Convert a single text into an embedding vector.
     """
+    embedding = model.encode(text)
 
-    response = client.models.embed_content(
-        model="gemini-embedding-001",
-        contents=text
-    )
+    return embedding.tolist()
 
-    return response.embeddings[0].values
+
 def get_embeddings(chunks):
     """
-    Generate embeddings for all chunks.
+    Convert multiple chunks into embedding vectors.
     """
-    embeddings = []
 
-    for chunk in chunks:
-        vector = get_embedding(chunk)
-        embeddings.append(vector)
+    embeddings = model.encode(
+        chunks,
+        show_progress_bar=False
+    )
 
-    return embeddings
-# if __name__ == "__main__":
-
-#     chunks = [
-#         "Java is an object-oriented programming language.",
-#         "Python is widely used in AI.",
-#         "FAISS is a vector database."
-#     ]
-
-#     vectors = get_embeddings(chunks)
-
-#     print(f"Total Vectors: {len(vectors)}")
-#     print(f"Vector Length: {len(vectors[0])}")
+    return embeddings.tolist()
